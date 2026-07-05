@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simple Calculator</title>
+
+
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-gray-100 flex justify-center items-center h-screen">
+
+    <div class="bg-white p-6 rounded-lg shadow-lg w-80">
+
+        <h1 class="text-2xl font-bold text-center mb-5">
+            Simple Calculator
+        </h1>
+
+
+        <input type="number" id="num1" placeholder="Enter First Number" class="w-full border p-2 rounded mb-3">
+
+
+        <input type="number" id="num2" placeholder="Enter Second Number" class="w-full border p-2 rounded mb-4">
+
+
+        <div class="grid grid-cols-4 gap-2 mb-4">
+
+            <button onclick="calculate('+')" class="bg-blue-500 text-white p-2 rounded">
+                +
+            </button>
+
+            <button onclick="calculate('-')" class="bg-green-500 text-white p-2 rounded">
+                -
+            </button>
+
+            <button onclick="calculate('*')" class="bg-yellow-500 text-white p-2 rounded">
+                *
+            </button>
+
+            <button onclick="calculate('/')" class="bg-red-500 text-white p-2 rounded">
+                /
+            </button>
+
+        </div>
+
+
+        <h2 class="text-xl font-semibold">
+            Result:
+            <span id="result">0</span>
+        </h2>
+
+    </div>
+
+    <script>
+
+        function calculate(operator) {
+
+
+            let num1 = Number(document.getElementById("num1").value);
+            let num2 = Number(document.getElementById("num2").value);
+
+            let answer;
+
+            if (operator === "+") {
+                answer = num1 + num2;
+            }
+            else if (operator === "-") {
+                answer = num1 - num2;
+            }
+            else if (operator === "*") {
+                answer = num1 * num2;
+            }
+            else if (operator === "/") {
+                if (num2 === 0) {
+                    answer = "Cannot divide by 0";
+                } else {
+                    answer = num1 / num2;
+                }
+            }
+
+            document.getElementById("result").innerText = answer;
+
+        }
+
+    </script>
+
+</body>
+
+</html>
